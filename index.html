@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orator - Keeping campus connected, data or no data.</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome for clean icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- LEFT: Smartphone Simulator -->
+        <section class="device-section">
+            <div class="smartphone">
+                <!-- Phone Physical Hardware Elements -->
+                <div class="phone-notch">
+                    <div class="phone-camera"></div>
+                    <div class="phone-speaker"></div>
+                </div>
+                
+                <div class="phone-screen">
+                    <!-- Phone Status Bar -->
+                    <div class="status-bar" id="phone-status-bar">
+                        <span class="status-time" id="status-time">09:41</span>
+                        <div class="status-indicators">
+                            <span id="data-mode-badge" class="data-badge data-free">Data-Free</span>
+                            <i id="network-signal" class="fas fa-signal"></i>
+                            <i id="network-wifi" class="fas fa-wifi" style="display:none;"></i>
+                            <i class="fas fa-battery-three-quarters"></i>
+                        </div>
+                    </div>
+
+                    <!-- PHONE APP INTERFACE -->
+                    <div class="app-container">
+                        
+                        <!-- VIEW 1: CHATS LIST -->
+                        <div id="view-chats" class="app-view active">
+                            <header class="app-header">
+                                <div class="header-top">
+                                    <div class="logo-container">
+                                        <h1 class="logo-text">Orator</h1>
+                                        <span id="premium-crown" class="premium-badge-wallet" style="display:none;"><i class="fas fa-crown"></i> PREMIUM</span>
+                                    </div>
+                                    <div class="header-actions">
+                                        <button class="icon-btn" id="open-wallet-btn"><i class="fas fa-wallet"></i></button>
+                                    </div>
+                                </div>
+                                <div class="app-tabs">
+                                    <button class="tab-btn active" data-tab="all">Chats</button>
+                                    <button class="tab-btn" data-tab="broadcasts">Broadcasts</button>
+                                    <button class="tab-btn" data-tab="hub">Hub</button>
+                                </div>
+                            </header>
+
+                            <div class="search-bar-container">
+                                <i class="fas fa-search search-icon"></i>
+                                <input type="text" placeholder="Search chats, groups, channels..." class="search-input">
+                            </div>
+
+                            <main class="chats-list" id="chats-list-container">
+                                <!-- Dynamic Chat Items will be inserted here by JS -->
+                            </main>
+                        </div>
+
+                        <!-- VIEW 2: ACTIVE CHAT SCREEN -->
+                        <div id="view-active-chat" class="app-view">
+                            <header class="chat-header">
+                                <button class="back-btn" id="chat-back-btn"><i class="fas fa-arrow-left"></i></button>
+                                <div class="chat-header-info">
+                                    <div class="avatar-container">
+                                        <div id="chat-header-avatar-placeholder" class="chat-avatar"></div>
+                                        <span class="status-dot" id="chat-header-status-dot"></span>
+                                    </div>
+                                    <div>
+                                        <h2 id="chat-header-name">Prof. Ndlovu</h2>
+                                        <p id="chat-header-subtitle" class="sub-text">Zero-Rated Broadcast Channel</p>
+                                    </div>
+                                </div>
+                                <div class="chat-header-actions">
+                                    <button class="icon-btn" id="chat-summarize-btn" style="display: none;" title="AI Summarize (Premium)"><i class="fas fa-magic"></i></button>
+                                    <button class="icon-btn" id="chat-call-voice-btn" style="display: none;" title="Voice Call"><i class="fas fa-phone"></i></button>
+                                    <button class="icon-btn" id="chat-call-video-btn" style="display: none;" title="Video Call"><i class="fas fa-video"></i></button>
+                                </div>
+                            </header>
+
+                            <!-- AI Summary Overlay panel inside Chat -->
+                            <div class="ai-summary-banner" id="ai-summary-banner" style="display: none;">
+                                <div class="ai-summary-header">
+                                    <span><i class="fas fa-sparkles text-primary"></i> AI Lecture Summary</span>
+                                    <button class="close-summary-btn" id="btn-close-summary">&times;</button>
+                                </div>
+                                <div class="ai-summary-body" id="ai-summary-body">
+                                    <!-- Dynamic AI Summarized text -->
+                                </div>
+                            </div>
+
+                            <main class="chat-messages" id="chat-messages-container">
+                                <!-- Messages will be inserted here dynamically -->
+                            </main>
+
+                            <footer class="chat-input-bar">
+                                <button class="attach-btn" id="chat-attach-btn"><i class="fas fa-paperclip"></i></button>
+                                <div class="input-wrapper">
+                                    <input type="text" placeholder="Type a message..." id="chat-message-input">
+                                </div>
+                                <button class="send-btn" id="chat-send-btn"><i class="fas fa-paper-plane"></i></button>
+                            </footer>
+                        </div>
+
+                        <!-- VIEW 3: DATA & CACHE WALLET -->
+                        <div id="view-wallet" class="app-view">
+                            <header class="app-header header-simple">
+                                <button class="back-btn" id="wallet-back-btn"><i class="fas fa-arrow-left"></i></button>
+                                <h1>Wallet & Settings</h1>
+                            </header>
+
+                            <main class="wallet-content">
+                                <div class="wallet-card">
+                                    <div class="card-bg-glow"></div>
+                                    <div class="card-header">
+                                        <span>ORATOR PROFILE</span>
+                                        <span id="tier-badge" class="badge badge-outline">FREE TIER</span>
+                                    </div>
+                                    <div class="card-balance">
+                                        <h2>0.00 <span class="currency">MB</span></h2>
+                                        <p>Charged to your SIM</p>
+                                    </div>
+                                    <div class="card-footer">
+                                        <span>Zero-Rated MNO:</span>
+                                        <span id="active-operator-label" class="operator-badge">Vodacom</span>
+                                    </div>
+                                </div>
+
+                                <!-- Premium upgrade block inside Wallet -->
+                                <div id="wallet-premium-promo" class="wallet-promo-card">
+                                    <div class="promo-header">
+                                        <i class="fas fa-crown text-warning"></i>
+                                        <h3>Get Orator Premium</h3>
+                                    </div>
+                                    <p>Unlock zero-rated voice/video calls, AI summary extraction, SMS urgent alerts, and the Student Hub.</p>
+                                    <button class="upgrade-btn-wallet" id="btn-upgrade-wallet">Upgrade for R29 / mo</button>
+                                </div>
+
+                                <div class="info-section">
+                                    <h3>Data-Free Statistics</h3>
+                                    <div class="stats-grid">
+                                        <div class="stat-box">
+                                            <span class="stat-title">Saved Data Cost</span>
+                                            <span class="stat-value text-emerald" id="stat-data-saved">R 245.80</span>
+                                        </div>
+                                        <div class="stat-box">
+                                            <span class="stat-title">Data Consumed</span>
+                                            <span class="stat-value" id="stat-data-consumed">128.4 MB</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="info-section">
+                                    <h3>Offline Storage Settings</h3>
+                                    <div class="setting-row">
+                                        <div class="setting-info">
+                                            <h4>Auto-Download Lecture Notes</h4>
+                                            <p>Only download when on Free Campus Wi-Fi</p>
+                                        </div>
+                                        <label class="switch">
+                                            <input type="checkbox" id="setting-wifi-only" checked>
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+
+                                    <div class="setting-row locked-setting">
+                                        <div class="setting-info">
+                                            <h4>Aggressive Image Compression <i class="fas fa-crown text-warning" title="Premium Feature"></i></h4>
+                                            <p>Reduce file sizes up to 90% offline</p>
+                                        </div>
+                                        <label class="switch">
+                                            <input type="checkbox" id="setting-compress-images" disabled>
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+
+                                    <div class="setting-row offline-storage-box">
+                                        <div class="setting-info">
+                                            <h4>Offline Cache Storage</h4>
+                                            <p id="cache-storage-used">Using 14.5 MB of 100 MB</p>
+                                        </div>
+                                        <button class="clear-btn" id="btn-clear-cache">Clear Cache</button>
+                                    </div>
+                                </div>
+                            </main>
+                        </div>
+
+                        <!-- VIEW 4: STUDENT HUB (PREMIUM) -->
+                        <div id="view-hub" class="app-view">
+                            <header class="app-header header-simple">
+                                <button class="back-btn" id="hub-back-btn"><i class="fas fa-arrow-left"></i></button>
+                                <h1>Student Premium Hub</h1>
+                            </header>
+
+                            <main class="hub-content">
+                                <div class="premium-lock-overlay" id="hub-premium-lock">
+                                    <i class="fas fa-lock lock-icon"></i>
+                                    <h3>Premium Features Locked</h3>
+                                    <p>Upgrade to Orator Premium to build your academic media kit and list items on the student marketplace.</p>
+                                    <button class="upgrade-btn-action" id="btn-upgrade-hub">Unlock Premium (R29/mo)</button>
+                                </div>
+
+                                <div class="hub-sections-container">
+                                    <!-- Digital Portfolio -->
+                                    <div class="hub-card">
+                                        <div class="hub-card-header">
+                                            <i class="fas fa-id-card text-primary"></i>
+                                            <h3>Portfolio & Media Kit Builder</h3>
+                                        </div>
+                                        <p>Compile your marks, assignments, and skills into a professional digital resume to share with employers.</p>
+                                        <button class="hub-action-btn" id="btn-build-portfolio"><i class="fas fa-magic"></i> Generate Media Kit</button>
+                                        <div class="portfolio-result" id="portfolio-result" style="display:none;">
+                                            <div class="portfolio-card-preview">
+                                                <h4>LWAZI DLAMINI</h4>
+                                                <p class="role">Computer Science Student</p>
+                                                <div class="p-stats">
+                                                    <span>GPA: 3.8</span> | <span>Skills: JS, HTML, Python</span>
+                                                </div>
+                                                <div class="badge-tag">Verified Student Portfolio</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Marketplace -->
+                                    <div class="hub-card">
+                                        <div class="hub-card-header">
+                                            <i class="fas fa-store text-warning"></i>
+                                            <h3>Campus Marketplace</h3>
+                                        </div>
+                                        <p>Buy, sell or trade textbooks and devices directly on campus with zero commission fees.</p>
+                                        <div class="marketplace-items">
+                                            <div class="market-item">
+                                                <span>Organic Chemistry (11th Ed)</span>
+                                                <strong>R 180</strong>
+                                            </div>
+                                            <div class="market-item">
+                                                <span>Casio FX-82ZA Plus Calculator</span>
+                                                <strong>R 130</strong>
+                                            </div>
+                                        </div>
+                                        <button class="hub-action-btn"><i class="fas fa-plus"></i> Post New Listing</button>
+                                    </div>
+                                </div>
+                            </main>
+                        </div>
+
+                    </div>
+
+                    <!-- FULL SCREEN CALL SCREEN OVERLAY (IN-APP) -->
+                    <div class="call-overlay" id="call-overlay" style="display: none;">
+                        <div class="call-glow-bg"></div>
+                        <div class="call-header-overlay">
+                            <span><i class="fas fa-lock"></i> ZERO-RATED SECURE CALL</span>
+                        </div>
+                        
+                        <div class="call-user-info">
+                            <div class="call-avatar" id="call-avatar-placeholder">PN</div>
+                            <h2 id="call-contact-name">Prof. Ndlovu</h2>
+                            <span id="call-status">Ringing...</span>
+                        </div>
+
+                        <!-- Video Stream Simulation -->
+                        <div class="video-feed-container" id="video-feed-container" style="display: none;">
+                            <div class="video-placeholder-anim">
+                                <div class="moving-bar"></div>
+                            </div>
+                            <span class="video-indicator"><i class="fas fa-video"></i> Reverse-Billed Camera stream active</span>
+                        </div>
+
+                        <div class="call-duration" id="call-duration">00:00</div>
+
+                        <div class="call-controls">
+                            <button class="call-control-btn" id="call-mute-btn" title="Mute Microphone"><i class="fas fa-microphone"></i></button>
+                            <button class="call-control-btn btn-hangup" id="btn-hangup" title="End Call"><i class="fas fa-phone-slash"></i></button>
+                            <button class="call-control-btn" id="call-cam-btn" title="Toggle Camera"><i class="fas fa-video"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- UPGRADE TO PREMIUM MODAL -->
+                    <div class="modal-overlay" id="premium-upgrade-modal" style="display: none;">
+                        <div class="modal-content">
+                            <div class="modal-close-bar" id="btn-upgrade-cancel-bar"></div>
+                            <div class="modal-body">
+                                <div class="modal-icon"><i class="fas fa-crown text-warning"></i></div>
+                                <h2>Orator Premium</h2>
+                                <p class="modal-tagline">Support data-free academic support tools and unlock premium limits</p>
+                                
+                                <ul class="benefits-list">
+                                    <li><i class="fas fa-check text-emerald"></i> <strong>Unlimited Audio & Video Calls</strong> (Zero-rated)</li>
+                                    <li><i class="fas fa-check text-emerald"></i> <strong>SMS Fallback Relay</strong> for offline critical notices</li>
+                                    <li><i class="fas fa-check text-emerald"></i> <strong>Aggressive File Compression (90%)</strong></li>
+                                    <li><i class="fas fa-check text-emerald"></i> <strong>AI Lecture Summarizer</strong></li>
+                                    <li><i class="fas fa-check text-emerald"></i> <strong>Premium Hub</strong> (Marketplace & Portfolio)</li>
+                                </ul>
+
+                                <div class="billing-offer">
+                                    <span class="price">R29.00</span>
+                                    <span class="period">/ month</span>
+                                </div>
+                                
+                                <button class="upgrade-confirm-btn" id="btn-upgrade-confirm">Upgrade Now</button>
+                                <button class="upgrade-cancel-btn" id="btn-upgrade-cancel">Maybe Later</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SIMULATED SMS FALLBACK POPUP (SYSTEM LAYER OVER APP) -->
+                    <div class="sms-fallback-popup" id="sms-fallback-popup" style="display: none;">
+                        <div class="sms-header">
+                            <div class="sms-header-left">
+                                <i class="fas fa-comment-sms text-warning"></i>
+                                <span>SMS ALERT (FALLBACK)</span>
+                            </div>
+                            <span class="sms-time">Now</span>
+                        </div>
+                        <div class="sms-body">
+                            <strong id="sms-sender-title">Prof. Ndlovu</strong>
+                            <p id="sms-text-content">Urgent timetable update for the Chemistry exam...</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Phone Physical Navigation Buttons / Indicators -->
+                <div class="phone-home-indicator"></div>
+            </div>
+        </section>
+
+        <!-- RIGHT: Developer / Lecturer Control Console -->
+        <main class="console-section">
+            <header class="console-header">
+                <div class="console-title">
+                    <span class="live-dot"></span>
+                    <h2>Orator System Control & Simulation Console</h2>
+                </div>
+                <p class="console-subtitle">“Orator: Keeping campus connected, data or no data.”</p>
+            </header>
+
+            <div class="console-grid">
+                <!-- PANEL A: Network Simulator -->
+                <div class="console-card">
+                    <div class="card-header">
+                        <i class="fas fa-network-wired text-primary"></i>
+                        <h3>Network & Zero-Rating Simulator</h3>
+                    </div>
+                    <div class="network-selectors">
+                        <button class="network-btn active" data-network="data-free">
+                            <span class="network-btn-title"><i class="fas fa-check-circle"></i> Data-Free (Zero-Rated)</span>
+                            <span class="network-btn-desc">Partner MNO zero-rates traffic. Student pays $0. App sponsors reverse-bill data.</span>
+                        </button>
+                        <button class="network-btn" data-network="mesh">
+                            <span class="network-btn-title"><i class="fas fa-network-wired"></i> Bluetooth Mesh Network</span>
+                            <span class="network-btn-desc">No cellular data. Messages hop from nearby student to student offline.</span>
+                        </button>
+                        <button class="network-btn" data-network="wifi">
+                            <span class="network-btn-title"><i class="fas fa-wifi"></i> Free Campus Wi-Fi</span>
+                            <span class="network-btn-desc">Free, fast campus network. Local servers sync and cache all queued lecture materials.</span>
+                        </button>
+                        <button class="network-btn" data-network="offline">
+                            <span class="network-btn-title"><i class="fas fa-plane-slash"></i> Completely Offline</span>
+                            <span class="network-btn-desc">No cellular or mesh network. Messages are securely stored locally on the phone's database.</span>
+                        </button>
+                    </div>
+
+                    <div class="simulation-metrics">
+                        <div class="metric-row">
+                            <span>Cost to Student:</span>
+                            <strong id="sim-metric-cost" class="text-emerald">Free (R 0.00 / MB)</strong>
+                        </div>
+                        <div class="metric-row">
+                            <span>Estimated Sync Delay:</span>
+                            <strong id="sim-metric-delay">Instant (< 1s)</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PANEL B: Lecturer Broadcast Dashboard -->
+                <div class="console-card">
+                    <div class="card-header">
+                        <i class="fas fa-chalkboard-teacher text-primary"></i>
+                        <h3>Lecturer Portal & Broadcast Tools</h3>
+                    </div>
+                    <form id="broadcast-form" class="broadcast-form">
+                        <div class="form-group">
+                            <label for="broadcast-sender">Select Lecturer</label>
+                            <select id="broadcast-sender">
+                                <option value="prof_ndlovu">Prof. Ndlovu (Chemistry 101)</option>
+                                <option value="dr_smith">Dr. Smith (Engineering Math)</option>
+                                <option value="dept_announcements">Academic Registrar (Urgent)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="broadcast-message">Announcement Text</label>
+                            <textarea id="broadcast-message" rows="3" placeholder="Type important notification to all students..." required></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="broadcast-attachment">Simulate File Attachment</label>
+                            <select id="broadcast-attachment">
+                                <option value="none">None</option>
+                                <option value="pdf_timetable">Timetable_Update_Q3.pdf (4.8 MB)</option>
+                                <option value="ppt_chemistry">Lecture_Notes_AtomicTheory.pdf (15.2 MB)</option>
+                                <option value="jpg_notice">SRC_MassMeeting_Notice.jpg (2.1 MB)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" class="submit-btn"><i class="fas fa-bullhorn"></i> Send Broadcast Announcement</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- PANEL C: Technical Console Logs -->
+            <div class="console-card log-card">
+                <div class="card-header log-header">
+                    <div class="log-header-left">
+                        <i class="fas fa-terminal text-primary"></i>
+                        <h3>Under the Hood: Network & Cache Logs</h3>
+                    </div>
+                    <button class="clear-log-btn" id="btn-clear-logs">Clear Logs</button>
+                </div>
+                <div class="console-logs" id="console-logs-container">
+                    <div class="log-entry system"><span class="log-time">[09:41:00]</span> [SYSTEM] Orator local simulation engine started. Ready for interaction.</div>
+                    <div class="log-entry network"><span class="log-time">[09:41:02]</span> [NETWORK] Zero-rating channel validated via Vodacom/MTN gateways. Zero charges mode enabled.</div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
